@@ -1,0 +1,91 @@
+MARICÉ STORE — Sitio web
+=========================
+
+NOVEDADES DE ESTA VERSIÓN
+--------------------------
+- El sitio ahora tiene varias páginas en vez de una sola:
+  index.html, catalogo.html, nosotros.html, contacto.html y carrito.html.
+- Se agregó un CARRITO DE COMPRAS funcional (ver más abajo).
+
+CÓMO VERLO
+----------
+Abre el archivo "index.html" con doble clic (funciona sin instalar nada,
+ya que Bootstrap, Font Awesome y Animate.css se cargan desde internet).
+Necesitas conexión a internet para que carguen los estilos y los íconos.
+
+Para publicarlo, sube TODA la carpeta "marice store" (con index.html,
+catalogo.html, nosotros.html, contacto.html, carrito.html, /css, /js, /img)
+a tu hosting, Netlify, GitHub Pages, o similar. Mantén la misma estructura
+de carpetas.
+
+
+CÓMO FUNCIONA EL CARRITO
+-------------------------
+- Cada tarjeta de producto (en index.html y catalogo.html) tiene un botón
+  de bolsa "Añadir al carrito". Al hacer clic, el producto se guarda en
+  el navegador (localStorage) y aparece un contador rosa sobre el ícono
+  de bolsa en el menú.
+- El ícono de bolsa del menú (en TODAS las páginas) lleva a "carrito.html",
+  donde la clienta puede:
+    · ver todos los productos añadidos con su imagen, precio y subtotal
+    · aumentar o disminuir la cantidad de cada uno
+    · eliminar un producto o vaciar todo el carrito
+    · ver el total a pagar
+    · presionar "Confirmar por WhatsApp", lo que abre WhatsApp con un
+      mensaje ya armado, listando los productos, cantidades y el total.
+- El carrito se guarda en el navegador de cada visitante (no hay backend
+  ni base de datos), así que persiste aunque cierre la pestaña, pero es
+  distinto en cada dispositivo/navegador.
+
+
+DATOS QUE DEBES REEMPLAZAR ANTES DE PUBLICAR
+---------------------------------------------
+Puse datos de ejemplo (placeholders) en estos lugares. Búscalos y
+reemplázalos por los reales:
+
+1. NÚMERO DE WHATSAPP
+   Actualmente: 51927135672
+   Aparece en cada archivo .html (botón del menú, botón flotante, card
+   final del catálogo) y en "js/script.js" y "js/carrito.js" (línea con
+   WHATSAPP_NUMBER). Búscalo con Ctrl+F usando "51927135672" en cada
+   archivo y reemplázalo.
+   Formato: código de país + número, sin espacios ni el símbolo +.
+
+2. CORREO
+   Actualmente: hola@maricestore.com
+   Búscalo en "contacto.html".
+
+3. REDES SOCIALES
+   Los íconos de Instagram, TikTok y Facebook en "contacto.html" apuntan
+   a "#" (no van a ningún lado todavía). Búscalos dentro de la clase
+   "social-row" y reemplaza el href="#" por tus enlaces reales.
+
+4. PRECIOS Y NOMBRES DE PRODUCTOS
+   Los 7 productos del catálogo tienen nombres y precios de ejemplo
+   (Conjunto Valentina, Conjunto Rayas Chic, etc. en soles S/).
+   Edítalos en "catalogo.html" (y en los destacados de "index.html").
+   IMPORTANTE: si cambias el precio o nombre de un producto, actualiza
+   también los atributos data-name y data-price del botón
+   "btn-add-cart" de esa misma tarjeta, para que el carrito muestre
+   los datos correctos.
+
+
+ESTRUCTURA DE ARCHIVOS
+-----------------------
+index.html         -> Página de inicio (hero, destacados, teaser nosotros)
+catalogo.html       -> Catálogo completo con filtros
+nosotros.html       -> Historia de la marca + lookbook
+contacto.html       -> Formulario de contacto + datos + redes
+carrito.html        -> Carrito de compras
+css/style.css        -> Estilos y paleta de colores rosa de la marca
+js/script.js          -> Interacciones generales (menú, filtros, favoritos, formulario)
+js/carrito.js         -> Lógica del carrito de compras (localStorage)
+img/                  -> Imágenes (logo + 7 fotos de productos)
+
+
+LIBRERÍAS USADAS (vía CDN, no requieren instalación)
+------------------------------------------------------
+- Bootstrap 5.3.3
+- Font Awesome 6.5.2
+- Animate.css 4.1.1
+- Google Fonts: Playfair Display, Poppins, Alex Brush
